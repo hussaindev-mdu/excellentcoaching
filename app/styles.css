@@ -222,6 +222,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .hero { z-index: 0; }
 main > section:not(.hero), .course-layout, .pin-host:not(.pin-host-hero) { position: relative; z-index: 1; }
 .finder-section { background: var(--color-paper); box-shadow: 0 -28px 60px -20px rgb(0 0 0 / .45); }
+/* On phones the hero is not pinned, so nothing slides under the finder and the large soft shadow is only GPU cost. */
+@media (max-width: 767px) { .finder-section { box-shadow: none; } }
 .hero-lead { margin-top: 24px; max-width: min(34ch, 34vw); color: var(--light); text-wrap: balance; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hero-actions .outline { background: transparent; }
@@ -238,6 +240,8 @@ main > section:not(.hero), .course-layout, .pin-host:not(.pin-host-hero) { posit
     top: 0; transform: translateX(-50%); width: max(100cqw, calc(100cqh * 9 / 16)); aspect-ratio: 9 / 16;
     mask-image: radial-gradient(ellipse 14% 11% at 83% 90.7%, transparent 28%, #000 100%);
   }
+  /* The phone clip carries this mask in its frames; masking a playing video costs the GPU every frame. */
+  .hero-media video { mask-image: none; }
   .hero { align-items: flex-end; justify-content: flex-start; text-align: start; padding: 96px 20px 104px; }
   .hero::after { background: linear-gradient(to bottom, rgb(11 18 30 / .35) 0, rgb(11 18 30 / .1) 25%, rgb(11 18 30 / .88) 58%, var(--color-navy) 100%); }
   .hero-copy { align-items: flex-start; width: 100%; }

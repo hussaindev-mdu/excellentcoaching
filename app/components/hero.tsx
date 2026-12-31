@@ -64,9 +64,9 @@ export function Hero() {
   useEffect(() => {
     const portrait = matchMedia(heroPortraitMedia);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean; effectiveType?: string } }).connection;
     const selectVideo = () => {
-      setVariant(reduced.matches || connection?.saveData ? undefined : portrait.matches ? "mobile" : "desktop");
+      setVariant(reduced.matches || connection?.saveData || /2g/.test(connection?.effectiveType ?? "") ? undefined : portrait.matches ? "mobile" : "desktop");
     };
 
     selectVideo();

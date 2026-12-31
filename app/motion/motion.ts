@@ -7,7 +7,8 @@
  *   that is still below the fold at start-up; anything already on screen or passed stays as it is.
  * - Only transform, opacity and clip-path are animated (the journey line scales through a CSS variable).
  * - prefers-reduced-motion: nothing here runs; pages show their final state.
- * - Under 768px the effects are simpler: no pinning, scaling or parallax.
+ * - Under 768px there is nothing scroll-linked at all: no pinning, scrubbing, scaling, parallax or
+ *   SplitText. Phones get only short one-time rises (transform and opacity), so scrolling stays native.
  * - The returned cleanup reverts every tween, ScrollTrigger and SplitText made here.
  */
 import type { gsap as GsapType } from "gsap";
@@ -70,8 +71,6 @@ export async function startMotion(): Promise<() => void> {
         })
           .fromTo(media, { scale: 1 }, { scale: 1.08, ease: "none" }, 0)
           .fromTo(copy, { yPercent: 0, opacity: 1 }, { yPercent: -16, opacity: 0, ease: "none" }, 0);
-      } else {
-        gsap.fromTo(copy, { y: 0, opacity: 1 }, { y: -32, opacity: 0, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom 20%", scrub: true } });
       }
     }
 
@@ -93,6 +92,14 @@ export async function startMotion(): Promise<() => void> {
     /* ---------- How students prepare: the brass line reaches each step ---------- */
     for (const journey of all('[data-motion="journey"]')) {
       const steps = all("li", journey);
+      if (!wide) {
+        // Phones: the line draws once and the steps rise once; nothing follows the scroll.
+        if (!below(journey)) continue;
+        gsap.timeline({ scrollTrigger: { trigger: journey, start: `top ${ENTRY * 100}%`, once: true } })
+          .fromTo(journey, { "--line": 0 }, { "--line": 1, duration: 1, ease: "power2.inOut" }, 0)
+          .from(steps, { y: 16, opacity: 0, duration: .6, ease: EASE, stagger: .12 }, 0);
+        continue;
+      }
       const pinned = desktop && !!journey.closest('[aria-labelledby="prepare-heading"]');
       const section = journey.closest("section");
       const timeline = gsap.timeline({
@@ -135,6 +142,12 @@ export async function startMotion(): Promise<() => void> {
     /* ---------- CEO: portrait uncovered bottom to top; the quote darkens word by word ---------- */
     for (const ceo of all(".ceo")) {
       const portrait = one(".ceo-portrait", ceo);
+      if (!wide) {
+        // Phones: one soft rise for the portrait and the text, no clip-path or word-by-word scrub.
+        rise(portrait, portrait);
+        rise(one(".ceo-text", ceo), all(".ceo-text blockquote p, .ceo-text .signature, .ceo-text .text-link", ceo));
+        continue;
+      }
       if (portrait && below(portrait)) {
         gsap.fromTo(portrait, { clipPath: "inset(100% 0% 0% 0%)" }, {
           clipPath: "inset(0% 0% 0% 0%)", duration: .9, ease: "power2.out",

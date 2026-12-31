@@ -89,7 +89,7 @@ Character: calm, smooth and precise. Ease-out curves (power3.out / cubic-bezier(
   - `gsap.matchMedia` reverts every tween, ScrollTrigger and SplitText on route change. Positions refresh after fonts and late images load.
   - Pinned sections sit inside React-owned `.pin-host` wrappers, so GSAP's pin wrapper never breaks React's unmount.
 - **Reduced motion:** no pinning, scrubbing, parallax or slides. Everything shows its final state.
-- **Under 768px:** simpler effects, with no pinning, scaling or parallax.
+- **Under 768px:** nothing follows the scroll: no pinning, scrubbing, scaling, parallax, clip-path reveals or SplitText. Phones get only short one-time rises (the journey line draws once), and the finder drops its large shadow.
 - **Home:**
   1. Hero lines slide up from behind masks on load, then the sentence and buttons, all within 1.2s.
   2. On desktop the hero is pinned for one screen. The paper course finder slides over it while the video scales from 1 to 1.08 and the text rises and fades. When the finder covers the hero, the hero gets a `hero:covered` event and the video pauses.
@@ -108,4 +108,5 @@ Character: calm, smooth and precise. Ease-out curves (power3.out / cubic-bezier(
 
 ## Interaction
 - Controls are at least 44px, focus is always visible, and transitions are quiet and short.
+- Phones play `hero-mobile-720.mp4`, a 720p copy of the portrait clip with the watermark mask baked into its frames (0.7 MB, no per-frame CSS mask). The 1080p original stays in `public/media`. No video on Save-Data or 2G.
 - The hero loops its clips muted, stops when out of view and respects a manual pause. A first-frame poster is shown for reduced motion, data saving or blocked autoplay.

@@ -159,7 +159,7 @@ for (const [width, height, variant] of heroViewports) {
     const button = await demo.boundingBox();
     const playback = await control.boundingBox();
     expect(playback!.y).toBeGreaterThan(button!.y + button!.height);
-    expect([...videoFiles]).toEqual([`hero-${variant}.mp4`]);
+    expect([...videoFiles]).toEqual([variant === "mobile" ? "hero-mobile-720.mp4" : `hero-${variant}.mp4`]);
     expect([...posterFiles]).toEqual([`hero-${variant}-poster.webp`]);
 
     await page.evaluate(() => scrollTo(0, 0));
@@ -208,7 +208,7 @@ test("hero swaps source in tablet orientation and keeps a manual pause", async (
   const video = page.locator(".hero video");
   const pause = page.getByRole("button", { name: "Pause hero video" });
   const play = page.getByRole("button", { name: "Play hero video" });
-  await expect(video).toHaveAttribute("src", /hero-mobile\.mp4$/);
+  await expect(video).toHaveAttribute("src", /hero-mobile-720\.mp4$/);
   await pause.click();
   await page.setViewportSize({ width: 1180, height: 820 });
   await expect(video).toHaveCount(1);
