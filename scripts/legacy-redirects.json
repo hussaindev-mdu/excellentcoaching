@@ -1,0 +1,21 @@
+{
+  "about.html": "/about/",
+  "faculty.html": "/faculty/",
+  "results.html": "/results/",
+  "contact.html": "/contact/",
+  "admission.html": "/admission/",
+  "courses.html": "/courses/",
+  "neet.html": "/courses/neet/",
+  "jee.html": "/courses/jee/",
+  "upsc.html": "/courses/upsc/",
+  "tnpsc.html": "/courses/tnpsc/",
+  "tnpsc-group-1.html": "/courses/tnpsc/#group-i",
+  "tet-trb.html": "/courses/tet-trb/",
+  "rrb.html": "/courses/rrb/",
+  "ssc.html": "/courses/ssc/",
+  "banking.html": "/courses/banking/",
+  "bank.html": "/courses/banking/",
+  "tnusrb.html": "/courses/tnusrb/",
+  "army.html": "/courses/army-defence/",
+  "spoken-english.html": "/courses/spoken-english/"
+}
